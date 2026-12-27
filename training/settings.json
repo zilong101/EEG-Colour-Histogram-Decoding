@@ -1,0 +1,133 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "max_epochs": 60,
+  "patience": 20,
+  "selection": "median of 3 best validation epochs per subject-condition, then 3 fresh refits",
+  "batch": 512,
+  "updates": "every batch",
+  "lr": 0.0002,
+  "betas": [
+    0.5,
+    0.999
+  ],
+  "inverse_temperature": [
+    1,
+    100
+  ],
+  "subjects": 10,
+  "metrics": [
+    "top1",
+    "top5"
+  ],
+  "test_candidates": 200,
+  "conditions": [
+    "Full",
+    "Early",
+    "NoMVNN",
+    "Lonly",
+    "abOnly",
+    "Whole",
+    "Object",
+    "Surround",
+    "Shuffled",
+    "CLIPA",
+    "CLIPB",
+    "Pre"
+  ],
+  "validation_seed": 20261222,
+  "sampling_seed": 20200220,
+  "shuffle_seed_prefix": 20261222,
+  "split_codes": {
+    "fit": 0,
+    "val": 1,
+    "refit": 2,
+    "test": 3
+  },
+  "initial_temperature": 0.07,
+  "optimizer": "Adam",
+  "eps": 1e-08,
+  "weight_decay": 0,
+  "gradient_accumulation": false,
+  "lr_schedule": "constant",
+  "embedding_dim": {
+    "histogram": 768,
+    "CLIPA": 768,
+    "CLIPB": 1024
+  },
+  "raw_hz": 1000,
+  "epoch_ms": {
+    "Full": [
+      -200,
+      1000
+    ],
+    "Early": [
+      -200,
+      "minimum of 200 and next onset"
+    ],
+    "Pre": [
+      -200,
+      0
+    ]
+  },
+  "resampling_hz": 250,
+  "raw_epoch_stop_exclusive": true,
+  "histogram_shape": [
+    2,
+    4,
+    8,
+    8
+  ],
+  "openclip": "ViT-H-14 laion2B-s32B-b79K",
+  "trial_selection": {
+    "refit": 4,
+    "validation": 4,
+    "test": 80
+  },
+  "roi_channels": {
+    "Occipital": "O1 Oz O2 PO7 PO3 POz PO4 PO8",
+    "Parietal": "P7 P5 P3 P1 Pz P2 P4 P6 P8",
+    "Central": "C5 C3 C1 Cz C2 C4 C6",
+    "Frontal": "F7 F5 F3 F1 F2 F4 F6 F8",
+    "Anterior": "Fp1 Fp2 AF7 AF3 AFz AF4 AF8",
+    "Temporal_L": "FT9 FT7 T7 TP9 TP7",
+    "Temporal_R": "FT8 FT10 T8 TP8 TP10"
+  },
+  "matched_random_sensors": {
+    "seed_components": [
+      20261222,
+      39,
+      "participant (1-10)"
+    ],
+    "subset_sizes": [
+      5,
+      7,
+      8,
+      9
+    ],
+    "draws_each": 200
+  },
+  "inference": {
+    "seed": 20261222,
+    "label_permutations": 10000,
+    "synchronised_sign_flips": 1024,
+    "participant_resamples": 50000,
+    "participant_query_resamples": 20000,
+    "fixed_neighbours": 10
+  },
+  "test_mask_recipe": {
+    "model": "sam_vit_h_4b8939.pth",
+    "checkpoint_sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+    "box_xyxy_fraction": [
+      0.1,
+      0.1,
+      0.9,
+      0.9
+    ],
+    "selection": "argmax of predicted IoU across multimask outputs",
+    "sigma_bins": 0.5
+  }
+}

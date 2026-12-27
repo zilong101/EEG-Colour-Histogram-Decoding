@@ -1,0 +1,5 @@
+# Optional. Install after the training dependencies. Provide checkpoints separately.
+torchvision==0.23.0
+Pillow==11.0.0
+open_clip_torch==3.3.0
+segment-anything==1.0

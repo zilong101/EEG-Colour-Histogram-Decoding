@@ -1,0 +1,10 @@
+{
+  "train": {
+    "rows": 16540,
+    "sha256_relative_paths": "60bc54ed3e2f70d6f320a5fbe392d9359fde1478e4d138db5c522a262741dd8a"
+  },
+  "test": {
+    "rows": 200,
+    "sha256_relative_paths": "44b6ef792f13fa48ca72cc2cc9472d76b0fe613ec6743c4d6db3fe24fbf8142d"
+  }
+}
