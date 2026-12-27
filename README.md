@@ -4,6 +4,18 @@ Core analysis code and participant-level results for the revised study using THI
 The quickest check starts with compact prediction ranks and individual measurements.
 It uses one Python package, runs offline after installation and requires no GPU, photographs, EEG files or pretrained weights.
 
+## Two ways to use this repository
+
+| Goal | Entry point | Additional study inputs |
+|---|---|---|
+| Recompute the main tables, fixed-query effects and group tests | `python -B reproduce.py` | None |
+| Refit the Full model and check a participant's retrieval scores | [Training instructions](training/README.md#fit-one-participant) | Raw EEG, the archived training and test histograms, and a CUDA GPU |
+
+The repository includes code, numerical assignments, anonymous ratings, model results and checksums.
+The mask pixels and visual feature arrays are held separately. The [image workflow](training/README.md#exact-inputs-and-regenerated-alternatives)
+can generate new targets from local photographs. Fresh segmentations can differ from the historical ones.
+A [record of the single-participant validation](training/README.md#validation-on-participant-01) gives the actual refit results and the external inputs used.
+
 ## Run the CPU check
 
 Use Python 3.10, as tested on Linux. Run these commands from the repository root.
@@ -56,7 +68,7 @@ EEG preparation, 12 neural conditions, optional image processing and the limits 
 - `reproduce.py`, `core.py` and `rsa.py` implement the CPU analyses. `reference/` contains targets for numerical checks. It is read after computing each estimate.
 - `data/ranking.npz` stores experiment order, 12 × 10 × 3 × 200 × 200 counts of strictly better candidates capped at five, true-target tie counts and signed Full target-minus-alternative comparisons. Tied candidates split the places remaining at each cut-off. The data support both ranks in the paper. Arbitrary lower ranks cannot be recovered.
 - `data/participants.csv`, `seeds.csv` and `fixed_query_by_participant.csv` are unrounded comparison files. Accuracies are fractions. Fields ending in `_pp` are percentage points. The table displays follow the manuscript's decimal rounding convention.
-- `data/neighbours.csv` uses one-based test IDs. The query itself is excluded. `verify_inputs.py` can independently reconstruct all neighbour IDs from external histogram targets.
+- `data/neighbours.csv` uses one-based test IDs. The query itself is excluded. `verify_inputs.py` can independently reconstruct all neighbour IDs from external histogram targets. Its `--full-run` option checks a single completed training run against the archived selections, rankings, metrics and [similarity checksums](reference/full_score_hashes.csv).
 - `data/full_repetitions.csv` includes the Full position conditions. `window_repetitions.csv` adds Early and Pre at matched counts. These scores and `sensors.csv` drops are fractions. In `position.csv` the scores are percentages and the differences are percentage points. The interaction uses middle minus final, while the separate Full position contrast uses final minus middle.
 - `data/rsa_*.csv` gives coefficients, participant indices and window centres in milliseconds. `segmentation_subsets.csv` lists the 1-based image IDs in each segmentation analysis. The duplicate Base check is excluded from the 22-curve family.
 - `training/reference/` contains the exact numeric assignments, parameter records, per-image grades and fingerprints. The original test mask pixels are **not bundled**. The distinction is important for independent segmentation checks.

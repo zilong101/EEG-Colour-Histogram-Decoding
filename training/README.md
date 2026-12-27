@@ -25,24 +25,57 @@ Both require assertions to be enabled.
 Obtain the original [raw data](https://osf.io/crxs4/) from [THINGS-EEG2](https://doi.org/10.17605/OSF.IO/3JK45).
 Use the directory containing `sub-01` through `sub-10`. Each `ses-01` through `ses-04` needs
 `raw_eeg_training.npy` and `raw_eeg_test.npy`. Only use trusted originals because these contain pickled dictionaries.
-The preprocessed 17-channel files cannot replace the raw inputs.
+Use the raw 63-channel EEG plus its stimulus channel. For the Full condition you also need the historical
+`train_Full.npy` (16,540 × 512) and `test_Full.npy` (200 × 512), both float32. These arrays are external.
+If you only have photographs, follow [the alternative workflow](#exact-inputs-and-regenerated-alternatives).
+Use an empty work directory with at least 16 GiB free for one participant. This estimate excludes the raw recordings and the Python environment.
 
 ~~~bash
 export THINGS_RAW="/absolute/path/to/Raw_data"
 export THINGS_FEATURES="/absolute/path/to/features"
 export EEG_WORK="/absolute/path/to/new-work-directory"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-python -B training/run.py prepare 1 --pre
+python -B training/run.py prepare 1
 python -B training/run.py train 1 Full
+python -B verify_inputs.py --full-run "$EEG_WORK/results/Full/s01"
 ~~~
 
-Prepare once per participant. Omit `--pre` if the separate Pre model is not needed.
-Allow space for large trial caches. Use a new work directory for a new dataset or implementation.
+Prepare once per participant. Add `--pre` to `prepare` if you also want the separate Pre model.
+Use a new work directory for a new dataset or implementation.
 Existing markers, training histories and finished jobs in that directory are reused.
 Each model uses all three seeds for model selection, takes the participant-specific median epoch count and
 refits three fresh models. Test evaluation follows all three refits. Outputs include `budget.json`, histories,
 `sim_{seed}.npy` (EEG queries in rows, candidates in columns) and `done.json` under
 `$EEG_WORK/results/Full/s01`. Checkpoints are written to the corresponding models directory.
+
+### Checking a completed Full run
+
+`--full-run` accepts one results directory for any of the ten participants. It reconstructs the
+three validation choices from the loss histories, checks the median budget and the three refit
+lengths, and recalculates tie-aware top-1 and top-5. It compares capped ranks, Full target comparisons
+and tie counts with `data/ranking.npz`. The final exact check uses the SHA-256 of each 200 × 200
+similarity matrix in little-endian float32 row-major order, without its NumPy header.
+A different GPU or software stack can change individual scores. A failed exact check indicates a numerical
+difference even if the displayed accuracies agree.
+
+### Validation on participant 01
+
+A clean export of the training code was run in an empty working directory with the four original
+recording sessions and both archived Full targets. The run used the existing Linux, Python 3.10.0,
+PyTorch 2.8.0+cu129 and RTX 3090 environment. It started from raw EEG and newly initialised networks.
+The two image feature files were verified by hash. They were not regenerated in this run.
+
+| Seed | Best validation epoch | Refit epochs | Top-1 | Top-5 |
+|---:|---:|---:|---:|---:|
+| 42 | 12 | 12 | 16.00% | 41.00% |
+| 123 | 16 | 12 | 14.00% | 42.00% |
+| 2026 | 11 | 12 | 12.50% | 35.50% |
+
+The mean over seeds was **14.17% top-1** and **39.50% top-5** for this participant.
+The four Full EEG input arrays and all 120,000 similarity values matched the original run exactly.
+These values describe one participant. The [main table](../reference/table1.csv) reports the ten-participant estimates.
+
+### Neural conditions
 
 | Condition argument | Input pair under THINGS_FEATURES |
 |---|---|

@@ -1,13 +1,12 @@
 # Data sources and software notices
 
-## Scope of this local version
+## Distribution scope
 
 This directory contains the study code, numeric data assignments, anonymous grades, compressed model outcomes and statistical summaries.
 It omits stimulus photographs, image crops, overlays, pixel masks, raw EEG, image feature arrays, pretrained checkpoints and participant model weights.
 The repository contains no manuscript or plotting assets.
 
-The authors have not assigned a blanket public licence to their own contributions in this local version. The upstream notices below remain applicable.
-A separate decision on the terms for original code and numerical results is needed before public distribution.
+No additional licence is granted here for the authors’ original code or numerical results. The notices and licences for upstream contributions remain applicable.
 
 ## Recordings and pictures
 

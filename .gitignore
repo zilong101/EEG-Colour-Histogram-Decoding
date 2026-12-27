@@ -21,6 +21,21 @@
 *.log
 *.env
 .env*
+# Local-only materials and generated checkpoints
+masks/
+features/
+models/
+Raw_data/
+images/
+*.tiff
+*.JPG
+*.PNG
+*.pkl
+*.tar
+*.tar.gz
+*.7z
+*.token
+*.pem
 private/
 input/
 work/
