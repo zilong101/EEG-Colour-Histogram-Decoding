@@ -6,6 +6,19 @@ Core analysis code and participant-level results for the revised study using THI
 The quickest check starts with compact prediction ranks and individual measurements.
 It uses one Python package, runs offline after installation and requires no GPU, photographs, EEG files or pretrained weights.
 
+## Supplementary tables
+
+The [Excel workbook for Tables S1–S8](supplementary/Tables_S1-S8.xlsx) contains 56 worksheets covering the methods and results, plus an index.
+Download the workbook and select a table number on the **Contents** sheet to open the corresponding worksheet.
+Cells retain their unrounded values. You can read the tables without installing Python.
+
+| Tables | Contents |
+|---|---|
+| S1–S2 | Image partitions, training settings, colour checks and retrieval results by participant and seed |
+| S3–S4 | Repetition counts, sequence position, mask ratings for each test image and sensitivity to mask quality |
+| S5–S6 | Fixed-query comparisons, neighbour IDs, representational similarity and visual controls |
+| S7–S8 | Sensor ablation, prestimulus tests and baseline controls |
+
 ## Two ways to use this repository
 
 | Goal | Entry point | Additional study inputs |
@@ -62,7 +75,7 @@ and the reference set includes the ten neighbours. They have a different denomin
 The fixed-query tests are part of the 74 paired tests. The group RSA code starts after the regression fits.
 The repeated-presentation and electrode analyses start after the original network evaluations. The repository does not
 refit every RSA model, regenerate every auxiliary control or render manuscript artwork.
-The more extensive study tables are described in the manuscript. See [training](training/README.md) for the independent
+See [training](training/README.md) for the independent
 EEG preparation, 12 neural conditions, optional image processing and the limits of historical reconstruction.
 
 ## File guide
