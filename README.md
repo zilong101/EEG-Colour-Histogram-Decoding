@@ -1,5 +1,7 @@
 # Colour histograms support natural-image decoding from EEG
 
+This study investigates how interpretable colour statistics contribute to EEG-based natural-image retrieval. Using separate CIELAB histograms for objects and their surroundings, we examine the retrieval information carried by regional colour distributions and how colour similarity among competing images affects retrieval performance for identical EEG queries.
+
 Core analysis code and participant-level results for the revised study using THINGS-EEG2.
 The quickest check starts with compact prediction ranks and individual measurements.
 It uses one Python package, runs offline after installation and requires no GPU, photographs, EEG files or pretrained weights.
