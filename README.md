@@ -78,5 +78,3 @@ EEG preparation, 12 neural conditions, optional image processing and the limits 
 
 The analysis uses the recordings of Gifford, Dwivedi, Roig and Cichy (2022), [NeuroImage 264, 119754](https://doi.org/10.1016/j.neuroimage.2022.119754), [THINGS-EEG2 on OSF](https://doi.org/10.17605/OSF.IO/3JK45).
 The source image database is described by Hebart et al. (2019), [THINGS](https://doi.org/10.1371/journal.pone.0223792).
-The EEG architecture adapts elements of [Li et al., NeurIPS 2024](https://papers.neurips.cc/paper_files/paper/2024/hash/ba5f1233efa77787ff9ec015877dbd1f-Abstract-Conference.html).
-New analyses include the partition rules, temporal controls, region-specific colour targets, retrieval comparisons and group statistics.
