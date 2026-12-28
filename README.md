@@ -76,7 +76,11 @@ EEG preparation, 12 neural conditions, optional image processing and the limits 
 - `training/reference/` contains the exact numeric assignments, parameter records, per-image grades and fingerprints. The original test mask pixels are **not bundled**. The distinction is important for independent segmentation checks.
 - [RIGHTS.md](RIGHTS.md) identifies external inputs, upstream notices and sharing limits. For a local integrity check on Linux run `sha256sum -c SHA256SUMS` before changing any files.
 
-## Inputs and attribution
+## Data sources and acknowledgements
 
-The analysis uses the recordings of Gifford, Dwivedi, Roig and Cichy (2022), [NeuroImage 264, 119754](https://doi.org/10.1016/j.neuroimage.2022.119754), [THINGS-EEG2 on OSF](https://doi.org/10.17605/OSF.IO/3JK45).
-The source image database is described by Hebart et al. (2019), [THINGS](https://doi.org/10.1371/journal.pone.0223792).
+This study uses the THINGS-EEG2 dataset released by
+Gifford et al. (2022) and the THINGS image database
+described by Hebart et al. (2019).
+
+Details of third-party software, implementation sources
+and applicable licences are provided in [RIGHTS.md](RIGHTS.md).
